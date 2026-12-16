@@ -11,12 +11,20 @@ import type { Locale } from '@/lib/locale';
 import { withLocale } from '@/lib/locale';
 import { siteConfig } from '@/lib/site-config';
 
-const workHistory = [
+const workHistory: {
+  title: string;
+  titleJa?: string;
+  period: string;
+  subtitle: string;
+  subtitleJa?: string;
+  href?: string;
+}[] = [
   {
-    title: 'Cellid Inc',
+    title: 'Startup',
+    titleJa: 'スタートアップ',
     period: '2024-current',
-    subtitle: 'Software Department Manager',
-    href: 'https://cellid.com/',
+    subtitle: 'Software Technical Lead',
+    subtitleJa: 'ソフトウェアの技術責任者',
   },
   {
     title: 'EAGLYS Inc',
@@ -323,14 +331,25 @@ export async function HomePage({ locale }: { locale: Locale }) {
             <article className="legacy-card">
               <h3>{labels.workTitle}</h3>
               <div className="legacy-detail-list">
-                {workHistory.map((item) => (
-                  <SmartLink key={item.title} href={item.href} className="legacy-detail-item">
-                    <strong>
-                      {item.title} <span>({item.period})</span>
-                    </strong>
-                    <small>{item.subtitle}</small>
-                  </SmartLink>
-                ))}
+                {workHistory.map((item) => {
+                  const content = (
+                    <>
+                      <strong>
+                        {(isJa && item.titleJa) || item.title} <span>({item.period})</span>
+                      </strong>
+                      <small>{(isJa && item.subtitleJa) || item.subtitle}</small>
+                    </>
+                  );
+                  return item.href ? (
+                    <SmartLink key={item.title} href={item.href} className="legacy-detail-item">
+                      {content}
+                    </SmartLink>
+                  ) : (
+                    <div key={item.title} className="legacy-detail-item">
+                      {content}
+                    </div>
+                  );
+                })}
               </div>
             </article>
 
